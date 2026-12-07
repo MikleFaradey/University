@@ -1,0 +1,68 @@
+{
+  "scenario": "baseline",
+  "exit_status": 1,
+  "totals": {
+    "PASS": 149,
+    "FAIL": 1
+  },
+  "race_stats": {
+    "trials": 20,
+    "workers": 5,
+    "failed_trials": 0,
+    "violation_fraction": 0.0
+  },
+  "latency": [
+    {
+      "service": "task",
+      "path": "/health",
+      "n": 50,
+      "success": 50,
+      "median_ms": 1.56,
+      "p95_ms": 1.7
+    },
+    {
+      "service": "task",
+      "path": "/openapi.json",
+      "n": 50,
+      "success": 50,
+      "median_ms": 1.72,
+      "p95_ms": 2.13
+    },
+    {
+      "service": "notification",
+      "path": "/health",
+      "n": 50,
+      "success": 50,
+      "median_ms": 1.5550000000000002,
+      "p95_ms": 1.7
+    },
+    {
+      "service": "audit",
+      "path": "/health",
+      "n": 50,
+      "success": 50,
+      "median_ms": 1.56,
+      "p95_ms": 1.8
+    }
+  ],
+  "revocation_notification": "FAIL",
+  "mutant_detection": null,
+  "outage_notification": {
+    "service": "notification",
+    "create_status_during_outage": 201,
+    "read_back_status": 200,
+    "persisted": true,
+    "retry_status_after_recovery": 200,
+    "event_seen_after_recovery": true,
+    "passed": true
+  },
+  "outage_audit": {
+    "service": "audit",
+    "create_status_during_outage": 201,
+    "read_back_status": 200,
+    "persisted": true,
+    "retry_status_after_recovery": 200,
+    "event_seen_after_recovery": true,
+    "passed": true
+  }
+}

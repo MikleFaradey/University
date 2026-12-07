@@ -1,0 +1,50 @@
+{
+  "scenario": "closed",
+  "exit_status": 1,
+  "totals": {
+    "PASS": 146,
+    "FAIL": 4
+  },
+  "race_stats": {
+    "trials": 20,
+    "workers": 5,
+    "failed_trials": 0,
+    "violation_fraction": 0.0
+  },
+  "latency": [
+    {
+      "service": "task",
+      "path": "/health",
+      "n": 50,
+      "success": 50,
+      "median_ms": 1.56,
+      "p95_ms": 1.74
+    },
+    {
+      "service": "task",
+      "path": "/openapi.json",
+      "n": 50,
+      "success": 50,
+      "median_ms": 1.74,
+      "p95_ms": 2.46
+    },
+    {
+      "service": "notification",
+      "path": "/health",
+      "n": 50,
+      "success": 50,
+      "median_ms": 1.57,
+      "p95_ms": 1.71
+    },
+    {
+      "service": "audit",
+      "path": "/health",
+      "n": 50,
+      "success": 50,
+      "median_ms": 1.565,
+      "p95_ms": 1.8
+    }
+  ],
+  "revocation_notification": "FAIL",
+  "mutant_detection": "FAIL"
+}

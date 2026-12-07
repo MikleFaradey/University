@@ -1,0 +1,178 @@
+{
+  "generated_at": "2026-12-07T12:54:11.708028+00:00",
+  "source": "real local isolated Docker copies",
+  "cases": [
+    {
+      "scenario": "baseline",
+      "exit_status": 1,
+      "totals": {
+        "PASS": 149,
+        "FAIL": 1
+      },
+      "race_stats": {
+        "trials": 20,
+        "workers": 5,
+        "failed_trials": 0,
+        "violation_fraction": 0.0
+      },
+      "latency": [
+        {
+          "service": "task",
+          "path": "/health",
+          "n": 50,
+          "success": 50,
+          "median_ms": 1.56,
+          "p95_ms": 1.7
+        },
+        {
+          "service": "task",
+          "path": "/openapi.json",
+          "n": 50,
+          "success": 50,
+          "median_ms": 1.72,
+          "p95_ms": 2.13
+        },
+        {
+          "service": "notification",
+          "path": "/health",
+          "n": 50,
+          "success": 50,
+          "median_ms": 1.5550000000000002,
+          "p95_ms": 1.7
+        },
+        {
+          "service": "audit",
+          "path": "/health",
+          "n": 50,
+          "success": 50,
+          "median_ms": 1.56,
+          "p95_ms": 1.8
+        }
+      ],
+      "revocation_notification": "FAIL",
+      "mutant_detection": null,
+      "outage_notification": {
+        "service": "notification",
+        "create_status_during_outage": 201,
+        "read_back_status": 200,
+        "persisted": true,
+        "retry_status_after_recovery": 200,
+        "event_seen_after_recovery": true,
+        "passed": true
+      },
+      "outage_audit": {
+        "service": "audit",
+        "create_status_during_outage": 201,
+        "read_back_status": 200,
+        "persisted": true,
+        "retry_status_after_recovery": 200,
+        "event_seen_after_recovery": true,
+        "passed": true
+      }
+    },
+    {
+      "scenario": "role",
+      "exit_status": 1,
+      "totals": {
+        "PASS": 148,
+        "FAIL": 2
+      },
+      "race_stats": {
+        "trials": 20,
+        "workers": 5,
+        "failed_trials": 0,
+        "violation_fraction": 0.0
+      },
+      "latency": [
+        {
+          "service": "task",
+          "path": "/health",
+          "n": 50,
+          "success": 50,
+          "median_ms": 1.57,
+          "p95_ms": 1.87
+        },
+        {
+          "service": "task",
+          "path": "/openapi.json",
+          "n": 50,
+          "success": 50,
+          "median_ms": 1.74,
+          "p95_ms": 2.28
+        },
+        {
+          "service": "notification",
+          "path": "/health",
+          "n": 50,
+          "success": 50,
+          "median_ms": 1.55,
+          "p95_ms": 1.89
+        },
+        {
+          "service": "audit",
+          "path": "/health",
+          "n": 50,
+          "success": 50,
+          "median_ms": 1.5550000000000002,
+          "p95_ms": 1.96
+        }
+      ],
+      "revocation_notification": "FAIL",
+      "mutant_detection": "FAIL"
+    },
+    {
+      "scenario": "closed",
+      "exit_status": 1,
+      "totals": {
+        "PASS": 146,
+        "FAIL": 4
+      },
+      "race_stats": {
+        "trials": 20,
+        "workers": 5,
+        "failed_trials": 0,
+        "violation_fraction": 0.0
+      },
+      "latency": [
+        {
+          "service": "task",
+          "path": "/health",
+          "n": 50,
+          "success": 50,
+          "median_ms": 1.56,
+          "p95_ms": 1.74
+        },
+        {
+          "service": "task",
+          "path": "/openapi.json",
+          "n": 50,
+          "success": 50,
+          "median_ms": 1.74,
+          "p95_ms": 2.46
+        },
+        {
+          "service": "notification",
+          "path": "/health",
+          "n": 50,
+          "success": 50,
+          "median_ms": 1.57,
+          "p95_ms": 1.71
+        },
+        {
+          "service": "audit",
+          "path": "/health",
+          "n": 50,
+          "success": 50,
+          "median_ms": 1.565,
+          "p95_ms": 1.8
+        }
+      ],
+      "revocation_notification": "FAIL",
+      "mutant_detection": "FAIL"
+    }
+  ],
+  "mutants_detected": 2,
+  "mutants_total": 2,
+  "recall": 1.0,
+  "notes": "Baseline strict JWT revocation is a known independent policy FAIL; original Homework_6 source was not edited."
+}
