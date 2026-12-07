@@ -28,7 +28,7 @@ jobs:
         run: >-
           python scripts/run_live_experiments.py
           --homework6 ../Homework_6 --confirm-disposable
-          --samples 50 --race-trials 20 --output docs/experiments/live_ci
+          --samples 50 --race-trials 20 --output docs/experiments/live_ci_workflow
       - name: Upload evidence (only reports, no temporary .env credentials)
         if: always()
         uses: actions/upload-artifact@v4
@@ -37,10 +37,10 @@ jobs:
           if-no-files-found: warn
           retention-days: 14
           path: |
-            Python/rk_3/docs/experiments/live_ci/*/auditor/report.json
-            Python/rk_3/docs/experiments/live_ci/*/auditor/report.html
-            Python/rk_3/docs/experiments/live_ci/*/result.json
-            Python/rk_3/docs/experiments/live_ci/*/auditor_console.txt
-            Python/rk_3/docs/experiments/live_ci/comparison.json
-            Python/rk_3/docs/experiments/live_ci/COMPARISON.md
+            Python/rk_3/docs/experiments/live_ci_workflow/*/auditor/report.json
+            Python/rk_3/docs/experiments/live_ci_workflow/*/auditor/report.html
+            Python/rk_3/docs/experiments/live_ci_workflow/*/result.json
+            Python/rk_3/docs/experiments/live_ci_workflow/*/auditor_console.txt
+            Python/rk_3/docs/experiments/live_ci_workflow/comparison.json
+            Python/rk_3/docs/experiments/live_ci_workflow/COMPARISON.md
             Python/rk_3/htmlcov/
