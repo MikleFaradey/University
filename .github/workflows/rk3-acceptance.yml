@@ -1,0 +1,46 @@
+name: RK3 black-box acceptance (disposable Docker)
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'Python/rk_3/audit.py'
+      - '.github/workflows/rk3-acceptance.yml'
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install Python test tools
+        run: python -m pip install pytest pytest-cov
+      - name: Auditor tests and coverage
+        working-directory: Python/rk_3
+        run: python -m pytest -q --cov=audit --cov-fail-under=80 --cov-report=term-missing --cov-report=html
+      - name: "Isolated HTTP Docker experiments: baseline and two mutants"
+        working-directory: Python/rk_3
+        run: >-
+          python scripts/run_live_experiments.py
+          --homework6 ../Homework_6 --confirm-disposable
+          --samples 50 --race-trials 20 --output docs/experiments/live_ci
+      - name: Upload evidence (only reports, no temporary .env credentials)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: rk3-audit-evidence
+          if-no-files-found: warn
+          retention-days: 14
+          path: |
+            Python/rk_3/docs/experiments/live_ci/*/auditor/report.json
+            Python/rk_3/docs/experiments/live_ci/*/auditor/report.html
+            Python/rk_3/docs/experiments/live_ci/*/result.json
+            Python/rk_3/docs/experiments/live_ci/*/auditor_console.txt
+            Python/rk_3/docs/experiments/live_ci/comparison.json
+            Python/rk_3/docs/experiments/live_ci/COMPARISON.md
+            Python/rk_3/htmlcov/

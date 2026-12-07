@@ -8,6 +8,7 @@ import getpass
 import html
 import json
 import math
+import statistics
 import os
 import secrets
 import sys
@@ -87,10 +88,13 @@ class Blocked(Exception):
 
 
 class Auditor:
-    def __init__(self, client, wait=12, workers=4):
+    def __init__(self, client, wait=12, workers=4, race_trials=20):
         self.c = client
         self.wait = wait
         self.workers = workers
+        self.race_trials = race_trials
+        self.metrics = []
+        self.race_stats = {}
         self.results = []
         self.run_id = 'bb' + secrets.token_hex(5)
 
@@ -128,6 +132,13 @@ class Auditor:
             self.expect('health-'+service,'availability',f'{service}: health',h,{200},lambda d:d['status']=='ok' and d['service']==service)
             s = self.c.call(service,'/openapi.json')
             self.expect('spec-'+service,'contract',f'{service}: OpenAPI',s,{200},lambda d:all(p in d['paths'] for p in paths[service]))
+            if service == 'audit' and s.status == 200 and isinstance(s.data,dict):
+                methods = {method.lower() for path, methods in s.data.get('paths',{}).items()
+                           if path.startswith('/audit') and isinstance(methods,dict)
+                           for method in methods}
+                self.check('audit-readonly','events','Audit log has no PUT/PATCH/DELETE endpoints',
+                           not bool(methods & {'put','patch','delete'}),
+                           f'OpenAPI methods for /audit*: {sorted(methods)}',severity='high')
             for label, token in [('anonymous',None),('invalid','invalid-test-token')]:
                 r = self.c.call(service,protected,token=token)
                 self.expect(f'{label}-{service}','access',f'{service}: {label} access rejected',r,{401,403},severity='high')
@@ -197,7 +208,7 @@ class Auditor:
         self.require('accept-transfer','workflow','Accept before transfer',state(n,worker,'in_progress'),{200},lambda d:d['status']=='in_progress')
         self.expect('transfer','workflow','Transfer resets state and assignee',self.task(f'/tasks/{n}/transfer','POST',admin,{'to_department':c,'comment':'Blackbox transfer'}),{200},lambda d:d['status']=='new' and d['to_department']==c and d['assignee'] is None)
         self.fuzz(author,b)
-        self.race(create('race'),worker,admin)
+        self.race_suite(lambda i: create(f'race-{i:02d}'), worker, admin)
         self.expect('foreign-notification','access','Unrelated department cannot see lifecycle notifications',self.c.call('notification',f'/notifications?department={b}',token=outsider),{200,403},lambda d:(isinstance(d,list) and all(x['task_id']!=tid for x in d)) or (isinstance(d,dict) and 'detail' in d),severity='high')
         # Deactivation is intentionally last. Only our generated employee is changed.
         self.expect('deactivate','auth','Deactivate generated employee',self.task(f'/employees/{oid}/state','PATCH',admin,{'is_active':False}),{200})
@@ -222,26 +233,87 @@ class Auditor:
         for label, patch in cases:
             self.expect('fuzz-'+label,'validation','Reject '+label,self.task('/tasks','POST',token,{**base,**patch}),{422})
 
-    def race(self, task, worker, admin):
-        tid=task['id']; path=f'/tasks/{tid}/status'
+    def race(self, task, worker, admin, label='', verify_audit=False):
+        """One independent contest: exactly one success, unchanged outcome for losers."""
         import threading
+        tid=task['id']; path=f'/tasks/{tid}/status'
         barrier=threading.Barrier(self.workers)
+
         def request(_):
-            barrier.wait(timeout=5)
-            return self.task(path,'POST',worker,{'status':'in_progress'})
+            try:
+                barrier.wait(timeout=10)
+                return self.task(path,'POST',worker,{'status':'in_progress'})
+            except threading.BrokenBarrierError:
+                return Response(0,None,0)
+
         with cf.ThreadPoolExecutor(max_workers=self.workers) as pool:
             replies=list(pool.map(request,range(self.workers)))
         statuses=Counter(r.status for r in replies)
-        self.check('race-responses','concurrency','Exactly one concurrent transition accepted',statuses==Counter({200:1,409:self.workers-1}) if 0 not in statuses else None,str(dict(statuses)),severity='high')
-        self.expect('race-state','concurrency','State version increased exactly once',self.task(f'/tasks/{tid}',token=admin),{200},lambda d:d['status']=='in_progress' and d['version']==task['version']+1,severity='high')
+        suffix = '-' + label if label else ''
+        # Never count unavailable responses as a PASS, even when the expected tally matches.
+        expected = Counter({200:1,409:self.workers-1})
+        responses_ok = None if 0 in statuses else statuses == expected
+        a=self.check('race-responses'+suffix,'concurrency','Exactly one concurrent transition accepted',
+                     responses_ok,str(dict(statuses)),severity='high')
+        b=self.expect('race-state'+suffix,'concurrency','Task status and version changed once',
+                      self.task(f'/tasks/{tid}',token=admin),{200},
+                      lambda d:d['status']=='in_progress' and d['version']==task['version']+1,
+                      severity='high')
+        audit_ok=True
+        if verify_audit:
+            # Eventual consistency: a delayed event is not immediately a defect.
+            deadline=time.monotonic()+self.wait
+            while True:
+                response=self.c.call('audit',f'/audit?task_id={tid}',token=admin)
+                rows=response.data if isinstance(response.data,list) else []
+                changed=[r for r in rows if r.get('action')=='status_changed']
+                if changed or time.monotonic() >= deadline or response.status==0:
+                    break
+                time.sleep(.5)
+            audit_ok=self.expect('race-audit'+suffix,'concurrency',
+                                 'Exactly one status_changed event after contest',
+                                 response,{200},lambda d:sum(
+                                     1 for row in d if row.get('action')=='status_changed')==1,
+                                 severity='high')
+        return a and b and audit_ok
+
+    def race_suite(self, create, worker, admin):
+        """At least 20 rounds; each round uses a new task, never reuse the winner."""
+        failed=0
+        for i in range(1,self.race_trials+1):
+            try:
+                task=create(i)
+                ok=self.race(task,worker,admin,f'{i:02d}',verify_audit=True)
+            except Blocked:
+                ok=False
+            if not ok: failed+=1
+        self.race_stats={'trials':self.race_trials,'workers':self.workers,
+                         'failed_trials':failed,'violation_fraction':failed/self.race_trials}
+        self.check('race-summary','concurrency','Repeated concurrent claims',
+                   failed==0,
+                   f'{self.race_trials} trials x {self.workers} concurrent requests; '
+                   f'violations {failed}/{self.race_trials} ({failed/self.race_trials:.1%})',
+                   severity='high')
+        return failed
 
     def latency(self, count):
-        for service in self.c.urls:
-            samples=[self.c.call(service,'/health') for _ in range(count)]
+        """Read-only measurements: 50+ requests on four HTTP endpoints."""
+        endpoints=[('task','/health'),('task','/openapi.json'),
+                   ('notification','/health'),('audit','/health')]
+        for service,path in endpoints:
+            if service not in self.c.urls:
+                continue
+            samples=[self.c.call(service,path) for _ in range(count)]
             ok=[r.ms for r in samples if r.status==200]
-            p95=sorted(ok)[math.ceil(.95*len(ok))-1] if ok else None
-            evidence=f'{len(ok)}/{count} HTTP 200; p95={p95} ms; sequential local health checks only'
-            self.check('latency-'+service,'availability','Repeated health '+service,len(ok)==count,evidence)
+            ordered=sorted(ok)
+            p95=ordered[math.ceil(.95*len(ordered))-1] if ordered else None
+            median=statistics.median(ok) if ok else None
+            key=service+path.replace('/','-')
+            self.metrics.append({'service':service,'path':path,'n':count,
+                                 'success':len(ok),'median_ms':median,'p95_ms':p95})
+            evidence=f'{len(ok)}/{count} HTTP 200; median={median} ms; p95={p95} ms; read-only sequential requests'
+            self.check('latency-'+key,'performance',f'Latency {service} {path}',
+                       len(ok)==count,evidence)
 
 
 def report(auditor, output):
@@ -249,7 +321,7 @@ def report(auditor, output):
     results=[dataclasses.asdict(x) for x in auditor.results]
     totals=Counter(x['status'] for x in results)
     executed=totals['PASS']+totals['FAIL']
-    summary={'run_id':auditor.run_id,'generated_at':dt.datetime.now(dt.timezone.utc).isoformat(),'totals':dict(totals),'pass_fraction':totals['PASS']/executed if executed else None,'http_requests':len(auditor.c.samples),'results':results,'note':'Pass fraction describes executed assertions, not overall security. Strict token revocation is a security-policy check.'}
+    summary={'run_id':auditor.run_id,'generated_at':dt.datetime.now(dt.timezone.utc).isoformat(),'totals':dict(totals),'pass_fraction':totals['PASS']/executed if executed else None,'http_requests':len(auditor.c.samples),'results':results,'performance':auditor.metrics,'race_stats':auditor.race_stats,'policy_failures':sum(x['status']=='FAIL' and x['category']=='policy' for x in results),'note':'Pass fraction describes executed assertions, not overall security. Strict token revocation is a security-policy check.'}
     (output/'report.json').write_text(json.dumps(summary,ensure_ascii=False,indent=2),encoding='utf-8')
     esc=lambda x:html.escape(str(x))
     rows=''.join('<tr class="'+esc(r['status'])+'">'+''.join('<td>'+esc(r[k])+'</td>' for k in ['status','severity','category','id','name','evidence'])+'</tr>' for r in results)
@@ -268,14 +340,15 @@ def main():
     p.add_argument('--confirm-disposable',action='store_true')
     p.add_argument('--admin',default='admin')
     p.add_argument('--wait',type=int,default=12,choices=range(1,61),metavar='1..60')
-    p.add_argument('--workers',type=int,default=4,choices=range(2,9),metavar='2..8')
-    p.add_argument('--samples',type=int,default=10,choices=range(1,31),metavar='1..30')
+    p.add_argument('--workers',type=int,default=5,choices=range(5,11),metavar='5..10')
+    p.add_argument('--race-trials',type=int,default=20,choices=range(20,101),metavar='20..100')
+    p.add_argument('--samples',type=int,default=50,choices=range(50,301),metavar='50..300')
     p.add_argument('--output',type=Path,default=Path('reports')/dt.datetime.now().strftime('%Y%m%d-%H%M%S'))
     a=p.parse_args()
     if a.full and not a.confirm_disposable: p.error('--full requires --confirm-disposable: creates persistent test records')
     try: c=Client({s:getattr(a,s) for s in ('task','notification','audit')})
     except ValueError as e: p.error(str(e))
-    auditor=Auditor(c,a.wait,a.workers)
+    auditor=Auditor(c,a.wait,a.workers,a.race_trials)
     try:
         auditor.baseline()
         auditor.latency(a.samples)

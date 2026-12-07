@@ -1,0 +1,12 @@
+....................                                                     [100%]
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.13.5-final-0 ________________
+
+Name       Stmts   Miss  Cover   Missing
+----------------------------------------
+audit.py     301     14    95%   51, 149, 200, 246-247, 272, 287-288, 356-357, 359-362
+----------------------------------------
+TOTAL        301     14    95%
+Coverage HTML written to dir htmlcov
+Coverage XML written to file docs/experiments/coverage.xml
+20 passed in 2.08s
