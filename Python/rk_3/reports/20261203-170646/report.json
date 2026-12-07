@@ -1,0 +1,157 @@
+{
+  "run_id": "bb6bd9172a8f",
+  "generated_at": "2026-12-03T14:06:48.447471+00:00",
+  "totals": {
+    "PASS": 17,
+    "SKIP": 1
+  },
+  "pass_fraction": 1.0,
+  "http_requests": 44,
+  "results": [
+    {
+      "id": "health-task",
+      "category": "availability",
+      "name": "task: health",
+      "status": "PASS",
+      "severity": "medium",
+      "evidence": "HTTP 200; expected [200]; 65.0 ms; response assertion: OK"
+    },
+    {
+      "id": "spec-task",
+      "category": "contract",
+      "name": "task: OpenAPI",
+      "status": "PASS",
+      "severity": "medium",
+      "evidence": "HTTP 200; expected [200]; 55.2 ms; response assertion: OK"
+    },
+    {
+      "id": "anonymous-task",
+      "category": "access",
+      "name": "task: anonymous access rejected",
+      "status": "PASS",
+      "severity": "high",
+      "evidence": "HTTP 401; expected [401, 403]; 54.8 ms; response assertion: OK"
+    },
+    {
+      "id": "invalid-task",
+      "category": "access",
+      "name": "task: invalid access rejected",
+      "status": "PASS",
+      "severity": "high",
+      "evidence": "HTTP 401; expected [401, 403]; 52.2 ms; response assertion: OK"
+    },
+    {
+      "id": "health-notification",
+      "category": "availability",
+      "name": "notification: health",
+      "status": "PASS",
+      "severity": "medium",
+      "evidence": "HTTP 200; expected [200]; 39.3 ms; response assertion: OK"
+    },
+    {
+      "id": "spec-notification",
+      "category": "contract",
+      "name": "notification: OpenAPI",
+      "status": "PASS",
+      "severity": "medium",
+      "evidence": "HTTP 200; expected [200]; 39.1 ms; response assertion: OK"
+    },
+    {
+      "id": "anonymous-notification",
+      "category": "access",
+      "name": "notification: anonymous access rejected",
+      "status": "PASS",
+      "severity": "high",
+      "evidence": "HTTP 401; expected [401, 403]; 54.8 ms; response assertion: OK"
+    },
+    {
+      "id": "invalid-notification",
+      "category": "access",
+      "name": "notification: invalid access rejected",
+      "status": "PASS",
+      "severity": "high",
+      "evidence": "HTTP 401; expected [401, 403]; 60.8 ms; response assertion: OK"
+    },
+    {
+      "id": "health-audit",
+      "category": "availability",
+      "name": "audit: health",
+      "status": "PASS",
+      "severity": "medium",
+      "evidence": "HTTP 200; expected [200]; 62.3 ms; response assertion: OK"
+    },
+    {
+      "id": "spec-audit",
+      "category": "contract",
+      "name": "audit: OpenAPI",
+      "status": "PASS",
+      "severity": "medium",
+      "evidence": "HTTP 200; expected [200]; 41.6 ms; response assertion: OK"
+    },
+    {
+      "id": "anonymous-audit",
+      "category": "access",
+      "name": "audit: anonymous access rejected",
+      "status": "PASS",
+      "severity": "high",
+      "evidence": "HTTP 401; expected [401, 403]; 40.8 ms; response assertion: OK"
+    },
+    {
+      "id": "invalid-audit",
+      "category": "access",
+      "name": "audit: invalid access rejected",
+      "status": "PASS",
+      "severity": "high",
+      "evidence": "HTTP 401; expected [401, 403]; 44.0 ms; response assertion: OK"
+    },
+    {
+      "id": "internal-notification",
+      "category": "access",
+      "name": "Internal event endpoint without service key",
+      "status": "PASS",
+      "severity": "high",
+      "evidence": "HTTP 403; expected [401, 403]; 60.1 ms; response assertion: OK"
+    },
+    {
+      "id": "internal-audit",
+      "category": "access",
+      "name": "Internal event endpoint without service key",
+      "status": "PASS",
+      "severity": "high",
+      "evidence": "HTTP 403; expected [401, 403]; 60.7 ms; response assertion: OK"
+    },
+    {
+      "id": "latency-task",
+      "category": "availability",
+      "name": "Repeated health task",
+      "status": "PASS",
+      "severity": "medium",
+      "evidence": "10/10 HTTP 200; p95=119.48 ms; sequential local health checks only"
+    },
+    {
+      "id": "latency-notification",
+      "category": "availability",
+      "name": "Repeated health notification",
+      "status": "PASS",
+      "severity": "medium",
+      "evidence": "10/10 HTTP 200; p95=54.53 ms; sequential local health checks only"
+    },
+    {
+      "id": "latency-audit",
+      "category": "availability",
+      "name": "Repeated health audit",
+      "status": "PASS",
+      "severity": "medium",
+      "evidence": "10/10 HTTP 200; p95=57.97 ms; sequential local health checks only"
+    },
+    {
+      "id": "full",
+      "category": "coverage",
+      "name": "Authenticated stateful scenarios",
+      "status": "SKIP",
+      "severity": "info",
+      "evidence": "Enable --full on disposable stack"
+    }
+  ],
+  "note": "Pass fraction describes executed assertions, not overall security. Strict token revocation is a security-policy check."
+}

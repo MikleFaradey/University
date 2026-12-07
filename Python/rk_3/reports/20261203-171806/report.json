@@ -1,0 +1,573 @@
+{
+  "run_id": "bbc6bf86b793",
+  "generated_at": "2026-12-03T14:18:21.890830+00:00",
+  "totals": {
+    "PASS": 69,
+    "FAIL": 1
+  },
+  "pass_fraction": 0.9857142857142858,
+  "http_requests": 101,
+  "results": [
+    {
+      "id": "health-task",
+      "category": "availability",
+      "name": "task: health",
+      "status": "PASS",
+      "severity": "medium",
+      "evidence": "HTTP 200; expected [200]; 78.9 ms; response assertion: OK"
+    },
+    {
+      "id": "spec-task",
+      "category": "contract",
+      "name": "task: OpenAPI",
+      "status": "PASS",
+      "severity": "medium",
+      "evidence": "HTTP 200; expected [200]; 67.7 ms; response assertion: OK"
+    },
+    {
+      "id": "anonymous-task",
+      "category": "access",
+      "name": "task: anonymous access rejected",
+      "status": "PASS",
+      "severity": "high",
+      "evidence": "HTTP 401; expected [401, 403]; 62.3 ms; response assertion: OK"
+    },
+    {
+      "id": "invalid-task",
+      "category": "access",
+      "name": "task: invalid access rejected",
+      "status": "PASS",
+      "severity": "high",
+      "evidence": "HTTP 401; expected [401, 403]; 78.0 ms; response assertion: OK"
+    },
+    {
+      "id": "health-notification",
+      "category": "availability",
+      "name": "notification: health",
+      "status": "PASS",
+      "severity": "medium",
+      "evidence": "HTTP 200; expected [200]; 73.5 ms; response assertion: OK"
+    },
+    {
+      "id": "spec-notification",
+      "category": "contract",
+      "name": "notification: OpenAPI",
+      "status": "PASS",
+      "severity": "medium",
+      "evidence": "HTTP 200; expected [200]; 76.6 ms; response assertion: OK"
+    },
+    {
+      "id": "anonymous-notification",
+      "category": "access",
+      "name": "notification: anonymous access rejected",
+      "status": "PASS",
+      "severity": "high",
+      "evidence": "HTTP 401; expected [401, 403]; 55.9 ms; response assertion: OK"
+    },
+    {
+      "id": "invalid-notification",
+      "category": "access",
+      "name": "notification: invalid access rejected",
+      "status": "PASS",
+      "severity": "high",
+      "evidence": "HTTP 401; expected [401, 403]; 68.7 ms; response assertion: OK"
+    },
+    {
+      "id": "health-audit",
+      "category": "availability",
+      "name": "audit: health",
+      "status": "PASS",
+      "severity": "medium",
+      "evidence": "HTTP 200; expected [200]; 76.0 ms; response assertion: OK"
+    },
+    {
+      "id": "spec-audit",
+      "category": "contract",
+      "name": "audit: OpenAPI",
+      "status": "PASS",
+      "severity": "medium",
+      "evidence": "HTTP 200; expected [200]; 76.6 ms; response assertion: OK"
+    },
+    {
+      "id": "anonymous-audit",
+      "category": "access",
+      "name": "audit: anonymous access rejected",
+      "status": "PASS",
+      "severity": "high",
+      "evidence": "HTTP 401; expected [401, 403]; 78.3 ms; response assertion: OK"
+    },
+    {
+      "id": "invalid-audit",
+      "category": "access",
+      "name": "audit: invalid access rejected",
+      "status": "PASS",
+      "severity": "high",
+      "evidence": "HTTP 401; expected [401, 403]; 56.6 ms; response assertion: OK"
+    },
+    {
+      "id": "internal-notification",
+      "category": "access",
+      "name": "Internal event endpoint without service key",
+      "status": "PASS",
+      "severity": "high",
+      "evidence": "HTTP 403; expected [401, 403]; 83.3 ms; response assertion: OK"
+    },
+    {
+      "id": "internal-audit",
+      "category": "access",
+      "name": "Internal event endpoint without service key",
+      "status": "PASS",
+      "severity": "high",
+      "evidence": "HTTP 403; expected [401, 403]; 61.8 ms; response assertion: OK"
+    },
+    {
+      "id": "latency-task",
+      "category": "availability",
+      "name": "Repeated health task",
+      "status": "PASS",
+      "severity": "medium",
+      "evidence": "10/10 HTTP 200; p95=131.89 ms; sequential local health checks only"
+    },
+    {
+      "id": "latency-notification",
+      "category": "availability",
+      "name": "Repeated health notification",
+      "status": "PASS",
+      "severity": "medium",
+      "evidence": "10/10 HTTP 200; p95=78.5 ms; sequential local health checks only"
+    },
+    {
+      "id": "latency-audit",
+      "category": "availability",
+      "name": "Repeated health audit",
+      "status": "PASS",
+      "severity": "medium",
+      "evidence": "10/10 HTTP 200; p95=92.89 ms; sequential local health checks only"
+    },
+    {
+      "id": "admin",
+      "category": "auth",
+      "name": "Login admin",
+      "status": "PASS",
+      "severity": "medium",
+      "evidence": "HTTP 200; expected [200]; 154.6 ms; response assertion: OK"
+    },
+    {
+      "id": "bad-password",
+      "category": "auth",
+      "name": "Incorrect password rejected",
+      "status": "PASS",
+      "severity": "high",
+      "evidence": "HTTP 401; expected [401, 403]; 137.6 ms; response assertion: OK"
+    },
+    {
+      "id": "departments",
+      "category": "contract",
+      "name": "Department catalog",
+      "status": "PASS",
+      "severity": "medium",
+      "evidence": "HTTP 200; expected [200]; 68.7 ms; response assertion: OK"
+    },
+    {
+      "id": "create-author",
+      "category": "setup",
+      "name": "Create isolated author",
+      "status": "PASS",
+      "severity": "medium",
+      "evidence": "HTTP 201; expected [201]; 215.4 ms; response assertion: OK"
+    },
+    {
+      "id": "author",
+      "category": "auth",
+      "name": "Login author",
+      "status": "PASS",
+      "severity": "medium",
+      "evidence": "HTTP 200; expected [200]; 132.8 ms; response assertion: OK"
+    },
+    {
+      "id": "create-worker",
+      "category": "setup",
+      "name": "Create isolated worker",
+      "status": "PASS",
+      "severity": "medium",
+      "evidence": "HTTP 201; expected [201]; 206.7 ms; response assertion: OK"
+    },
+    {
+      "id": "worker",
+      "category": "auth",
+      "name": "Login worker",
+      "status": "PASS",
+      "severity": "medium",
+      "evidence": "HTTP 200; expected [200]; 158.0 ms; response assertion: OK"
+    },
+    {
+      "id": "create-outsider",
+      "category": "setup",
+      "name": "Create isolated outsider",
+      "status": "PASS",
+      "severity": "medium",
+      "evidence": "HTTP 201; expected [201]; 209.0 ms; response assertion: OK"
+    },
+    {
+      "id": "outsider",
+      "category": "auth",
+      "name": "Login outsider",
+      "status": "PASS",
+      "severity": "medium",
+      "evidence": "HTTP 200; expected [200]; 133.2 ms; response assertion: OK"
+    },
+    {
+      "id": "admin-only",
+      "category": "access",
+      "name": "Employee cannot read outbox",
+      "status": "PASS",
+      "severity": "high",
+      "evidence": "HTTP 403; expected [403]; 77.5 ms; response assertion: OK"
+    },
+    {
+      "id": "audit-role",
+      "category": "access",
+      "name": "Employee cannot read audit",
+      "status": "PASS",
+      "severity": "high",
+      "evidence": "HTTP 403; expected [403]; 60.8 ms; response assertion: OK"
+    },
+    {
+      "id": "new-lifecycle",
+      "category": "workflow",
+      "name": "Create lifecycle",
+      "status": "PASS",
+      "severity": "medium",
+      "evidence": "HTTP 201; expected [201]; 195.4 ms; response assertion: OK"
+    },
+    {
+      "id": "foreign-get",
+      "category": "access",
+      "name": "Unrelated employee cannot read isolated task",
+      "status": "PASS",
+      "severity": "high",
+      "evidence": "HTTP 403; expected [403, 404]; 61.1 ms; response assertion: OK"
+    },
+    {
+      "id": "foreign-list",
+      "category": "access",
+      "name": "Unrelated employee list excludes task",
+      "status": "PASS",
+      "severity": "high",
+      "evidence": "HTTP 200; expected [200]; 69.7 ms; response assertion: OK"
+    },
+    {
+      "id": "jump",
+      "category": "workflow",
+      "name": "Cannot skip directly to done",
+      "status": "PASS",
+      "severity": "high",
+      "evidence": "HTTP 409; expected [409]; 63.4 ms; response assertion: OK"
+    },
+    {
+      "id": "wrong-actor",
+      "category": "access",
+      "name": "Author cannot accept recipient task",
+      "status": "PASS",
+      "severity": "high",
+      "evidence": "HTTP 403; expected [403]; 75.7 ms; response assertion: OK"
+    },
+    {
+      "id": "unchanged-new",
+      "category": "integrity",
+      "name": "Rejected operation leaves state/version unchanged",
+      "status": "PASS",
+      "severity": "high",
+      "evidence": "HTTP 200; expected [200]; 74.0 ms; response assertion: OK"
+    },
+    {
+      "id": "accept",
+      "category": "workflow",
+      "name": "Recipient accepts",
+      "status": "PASS",
+      "severity": "medium",
+      "evidence": "HTTP 200; expected [200]; 168.2 ms; response assertion: OK"
+    },
+    {
+      "id": "review",
+      "category": "workflow",
+      "name": "Recipient requests review",
+      "status": "PASS",
+      "severity": "medium",
+      "evidence": "HTTP 200; expected [200]; 150.4 ms; response assertion: OK"
+    },
+    {
+      "id": "self-approve",
+      "category": "access",
+      "name": "Recipient cannot approve own work",
+      "status": "PASS",
+      "severity": "high",
+      "evidence": "HTTP 403; expected [403]; 88.5 ms; response assertion: OK"
+    },
+    {
+      "id": "approve",
+      "category": "workflow",
+      "name": "Author approves",
+      "status": "PASS",
+      "severity": "medium",
+      "evidence": "HTTP 200; expected [200]; 168.5 ms; response assertion: OK"
+    },
+    {
+      "id": "closed-patch",
+      "category": "workflow",
+      "name": "Closed task cannot be edited",
+      "status": "PASS",
+      "severity": "medium",
+      "evidence": "HTTP 409; expected [409]; 190.2 ms; response assertion: OK"
+    },
+    {
+      "id": "unchanged-closed",
+      "category": "integrity",
+      "name": "Rejected operation leaves state/version unchanged",
+      "status": "PASS",
+      "severity": "high",
+      "evidence": "HTTP 200; expected [200]; 76.3 ms; response assertion: OK"
+    },
+    {
+      "id": "audit-events",
+      "category": "events",
+      "name": "Lifecycle audit events exactly once",
+      "status": "PASS",
+      "severity": "high",
+      "evidence": "HTTP 200; expected [200]; 77.0 ms; response assertion: OK"
+    },
+    {
+      "id": "notifications",
+      "category": "events",
+      "name": "Creation notification observable",
+      "status": "PASS",
+      "severity": "high",
+      "evidence": "HTTP 200; expected [200]; 78.1 ms; response assertion: OK"
+    },
+    {
+      "id": "retry",
+      "category": "events",
+      "name": "Outbox retry accepted",
+      "status": "PASS",
+      "severity": "medium",
+      "evidence": "HTTP 200; expected [200]; 79.2 ms; response assertion: OK"
+    },
+    {
+      "id": "append-only",
+      "category": "events",
+      "name": "Observed historical events preserved after retry",
+      "status": "PASS",
+      "severity": "high",
+      "evidence": "HTTP 200; expected [200]; 76.2 ms; response assertion: OK"
+    },
+    {
+      "id": "new-rejection",
+      "category": "workflow",
+      "name": "Create rejection",
+      "status": "PASS",
+      "severity": "medium",
+      "evidence": "HTTP 201; expected [201]; 155.3 ms; response assertion: OK"
+    },
+    {
+      "id": "accept-reject",
+      "category": "workflow",
+      "name": "Accept task before rejection",
+      "status": "PASS",
+      "severity": "medium",
+      "evidence": "HTTP 200; expected [200]; 156.6 ms; response assertion: OK"
+    },
+    {
+      "id": "reject-empty",
+      "category": "validation",
+      "name": "Rejection requires comment",
+      "status": "PASS",
+      "severity": "medium",
+      "evidence": "HTTP 422; expected [422]; 76.1 ms; response assertion: OK"
+    },
+    {
+      "id": "unchanged-reject",
+      "category": "integrity",
+      "name": "Rejected operation leaves state/version unchanged",
+      "status": "PASS",
+      "severity": "high",
+      "evidence": "HTTP 200; expected [200]; 77.2 ms; response assertion: OK"
+    },
+    {
+      "id": "reject-valid",
+      "category": "workflow",
+      "name": "Reject with comment",
+      "status": "PASS",
+      "severity": "medium",
+      "evidence": "HTTP 200; expected [200]; 204.0 ms; response assertion: OK"
+    },
+    {
+      "id": "comment-history",
+      "category": "integrity",
+      "name": "Rejection comment persisted",
+      "status": "PASS",
+      "severity": "medium",
+      "evidence": "HTTP 200; expected [200]; 77.5 ms; response assertion: OK"
+    },
+    {
+      "id": "new-transfer",
+      "category": "workflow",
+      "name": "Create transfer",
+      "status": "PASS",
+      "severity": "medium",
+      "evidence": "HTTP 201; expected [201]; 206.9 ms; response assertion: OK"
+    },
+    {
+      "id": "accept-transfer",
+      "category": "workflow",
+      "name": "Accept before transfer",
+      "status": "PASS",
+      "severity": "medium",
+      "evidence": "HTTP 200; expected [200]; 137.1 ms; response assertion: OK"
+    },
+    {
+      "id": "transfer",
+      "category": "workflow",
+      "name": "Transfer resets state and assignee",
+      "status": "PASS",
+      "severity": "medium",
+      "evidence": "HTTP 200; expected [200]; 155.0 ms; response assertion: OK"
+    },
+    {
+      "id": "fuzz-title-empty",
+      "category": "validation",
+      "name": "Reject title-empty",
+      "status": "PASS",
+      "severity": "medium",
+      "evidence": "HTTP 422; expected [422]; 75.5 ms; response assertion: OK"
+    },
+    {
+      "id": "fuzz-title-short",
+      "category": "validation",
+      "name": "Reject title-short",
+      "status": "PASS",
+      "severity": "medium",
+      "evidence": "HTTP 422; expected [422]; 74.0 ms; response assertion: OK"
+    },
+    {
+      "id": "fuzz-title-long",
+      "category": "validation",
+      "name": "Reject title-long",
+      "status": "PASS",
+      "severity": "medium",
+      "evidence": "HTTP 422; expected [422]; 62.5 ms; response assertion: OK"
+    },
+    {
+      "id": "fuzz-department-zero",
+      "category": "validation",
+      "name": "Reject department-zero",
+      "status": "PASS",
+      "severity": "medium",
+      "evidence": "HTTP 422; expected [422]; 77.3 ms; response assertion: OK"
+    },
+    {
+      "id": "fuzz-department-negative",
+      "category": "validation",
+      "name": "Reject department-negative",
+      "status": "PASS",
+      "severity": "medium",
+      "evidence": "HTTP 422; expected [422]; 58.1 ms; response assertion: OK"
+    },
+    {
+      "id": "fuzz-priority-invalid",
+      "category": "validation",
+      "name": "Reject priority-invalid",
+      "status": "PASS",
+      "severity": "medium",
+      "evidence": "HTTP 422; expected [422]; 128.5 ms; response assertion: OK"
+    },
+    {
+      "id": "fuzz-title-null",
+      "category": "validation",
+      "name": "Reject title-null",
+      "status": "PASS",
+      "severity": "medium",
+      "evidence": "HTTP 422; expected [422]; 57.2 ms; response assertion: OK"
+    },
+    {
+      "id": "fuzz-title-object",
+      "category": "validation",
+      "name": "Reject title-object",
+      "status": "PASS",
+      "severity": "medium",
+      "evidence": "HTTP 422; expected [422]; 68.0 ms; response assertion: OK"
+    },
+    {
+      "id": "fuzz-deadline-invalid",
+      "category": "validation",
+      "name": "Reject deadline-invalid",
+      "status": "PASS",
+      "severity": "medium",
+      "evidence": "HTTP 422; expected [422]; 60.9 ms; response assertion: OK"
+    },
+    {
+      "id": "fuzz-description-long",
+      "category": "validation",
+      "name": "Reject description-long",
+      "status": "PASS",
+      "severity": "medium",
+      "evidence": "HTTP 422; expected [422]; 62.8 ms; response assertion: OK"
+    },
+    {
+      "id": "new-race",
+      "category": "workflow",
+      "name": "Create race",
+      "status": "PASS",
+      "severity": "medium",
+      "evidence": "HTTP 201; expected [201]; 127.1 ms; response assertion: OK"
+    },
+    {
+      "id": "race-responses",
+      "category": "concurrency",
+      "name": "Exactly one concurrent transition accepted",
+      "status": "PASS",
+      "severity": "high",
+      "evidence": "{409: 3, 200: 1}"
+    },
+    {
+      "id": "race-state",
+      "category": "concurrency",
+      "name": "State version increased exactly once",
+      "status": "PASS",
+      "severity": "high",
+      "evidence": "HTTP 200; expected [200]; 67.8 ms; response assertion: OK"
+    },
+    {
+      "id": "foreign-notification",
+      "category": "access",
+      "name": "Unrelated department cannot see lifecycle notifications",
+      "status": "PASS",
+      "severity": "high",
+      "evidence": "HTTP 200; expected [200, 403]; 61.4 ms; response assertion: OK"
+    },
+    {
+      "id": "deactivate",
+      "category": "auth",
+      "name": "Deactivate generated employee",
+      "status": "PASS",
+      "severity": "medium",
+      "evidence": "HTTP 200; expected [200]; 121.7 ms; response assertion: OK"
+    },
+    {
+      "id": "revocation-task",
+      "category": "auth",
+      "name": "Old token rejected by Task after deactivation",
+      "status": "PASS",
+      "severity": "high",
+      "evidence": "HTTP 401; expected [401, 403]; 65.4 ms; response assertion: OK"
+    },
+    {
+      "id": "revocation-notification",
+      "category": "policy",
+      "name": "Old token rejected by Notification (strict policy)",
+      "status": "FAIL",
+      "severity": "high",
+      "evidence": "HTTP 200; expected [401, 403]; 61.1 ms; response assertion: not satisfied"
+    }
+  ],
+  "note": "Pass fraction describes executed assertions, not overall security. Strict token revocation is a security-policy check."
+}

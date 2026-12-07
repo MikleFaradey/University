@@ -1,0 +1,3 @@
+d70146d REFACTOR: use Unicode-aware word capitalization, retain digits
+15c1b52 GREEN: minimal implementation passes first test
+70f2f8c RED: add failing capitalization test

@@ -1,0 +1,54 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.5, pytest-9.0.2, pluggy-1.6.0 -- /opt/pyvenv/bin/python
+cachedir: .pytest_cache
+metadata: {'Python': '3.13.5', 'Platform': 'Linux-6.18.64-x86_64-with-glibc2.41', 'Packages': {'pytest': '9.0.2', 'pluggy': '1.6.0'}, 'Plugins': {'anyio': '4.13.0', 'ddtrace': '4.4.0', 'Faker': '40.1.2', 'asyncio': '1.3.0', 'cov': '7.0.0', 'json-report': '1.5.0', 'metadata': '3.1.1'}, 'PLATFORM': 'linux/amd64', 'CI': 'true'}
+rootdir: /mnt/data/python_iu8_deliverables/Homework_7
+configfile: pytest.ini
+testpaths: tests
+plugins: anyio-4.13.0, ddtrace-4.4.0, Faker-40.1.2, asyncio-1.3.0, cov-7.0.0, json-report-1.5.0, metadata-3.1.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collecting ... collected 32 items
+
+tests/test_pytest.py::test_palindrome_parametrized[\u0442\u043e\u043f\u043e\u0442-True] PASSED [  3%]
+tests/test_pytest.py::test_palindrome_parametrized[\u0410 \u0440\u043e\u0437\u0430 \u0443\u043f\u0430\u043b\u0430 \u043d\u0430 \u043b\u0430\u043f\u0443 \u0410\u0437\u043e\u0440\u0430!-True] PASSED [  6%]
+tests/test_pytest.py::test_palindrome_parametrized[Python-False] PASSED  [  9%]
+tests/test_pytest.py::test_palindrome_parametrized[-True] PASSED         [ 12%]
+tests/test_pytest.py::test_palindrome_parametrized[KaYaK-True] PASSED    [ 15%]
+tests/test_pytest.py::test_palindrome_parametrized[123 321-True] PASSED  [ 18%]
+tests/test_pytest.py::test_palindrome_parametrized[abc cba!-True] PASSED [ 21%]
+tests/test_pytest.py::test_word_count_repeats_case_punctuation PASSED    [ 25%]
+tests/test_pytest.py::test_word_count_empty PASSED                       [ 28%]
+tests/test_pytest.py::test_word_count_invalid PASSED                     [ 31%]
+tests/test_pytest.py::test_long_fixture_counts PASSED                    [ 34%]
+tests/test_pytest.py::test_long_fixture_is_not_palindrome PASSED         [ 37%]
+tests/test_pytest.py::test_greeting_with_fake_clock[0-\u0414\u043e\u0431\u0440\u043e\u0435 \u0443\u0442\u0440\u043e] PASSED [ 40%]
+tests/test_pytest.py::test_greeting_with_fake_clock[11-\u0414\u043e\u0431\u0440\u043e\u0435 \u0443\u0442\u0440\u043e] PASSED [ 43%]
+tests/test_pytest.py::test_greeting_with_fake_clock[12-\u0414\u043e\u0431\u0440\u044b\u0439 \u0434\u0435\u043d\u044c] PASSED [ 46%]
+tests/test_pytest.py::test_greeting_with_fake_clock[17-\u0414\u043e\u0431\u0440\u044b\u0439 \u0434\u0435\u043d\u044c] PASSED [ 50%]
+tests/test_pytest.py::test_greeting_with_fake_clock[18-\u0414\u043e\u0431\u0440\u044b\u0439 \u0432\u0435\u0447\u0435\u0440] PASSED [ 53%]
+tests/test_pytest.py::test_greeting_with_fake_clock[23-\u0414\u043e\u0431\u0440\u044b\u0439 \u0432\u0435\u0447\u0435\u0440] PASSED [ 56%]
+tests/test_pytest.py::test_quote_success PASSED                          [ 59%]
+tests/test_pytest.py::test_quote_http_error PASSED                       [ 62%]
+tests/test_pytest.py::test_capitalize_words[\u043f\u0440\u0438\u0432\u0435\u0442 \u043c\u0438\u0440-\u041f\u0440\u0438\u0432\u0435\u0442 \u041c\u0438\u0440] PASSED [ 65%]
+tests/test_pytest.py::test_capitalize_words[hELLO, wORLD!-Hello, World!] PASSED [ 68%]
+tests/test_pytest.py::test_capitalize_words[  \u0434\u0432\u0435   \u0441\u0442\u0440\u043e\u043a\u0438\n\u0438 \u043f\u0440\u043e\u0431\u0435\u043b\u044b  -  \u0414\u0432\u0435   \u0421\u0442\u0440\u043e\u043a\u0438\n\u0418 \u041f\u0440\u043e\u0431\u0435\u043b\u044b  ] PASSED [ 71%]
+tests/test_pytest.py::test_capitalize_words[hello-world-Hello-World] PASSED [ 75%]
+tests/test_pytest.py::test_capitalize_words[-] PASSED                    [ 78%]
+tests/test_pytest.py::test_capitalize_words[\u0447\u0438\u0441\u043b\u043e 123 \u0438 Python3-\u0427\u0438\u0441\u043b\u043e 123 \u0418 Python3] PASSED [ 81%]
+tests/test_pytest.py::test_capitalize_words_type_error PASSED            [ 84%]
+tests/test_unittest.py::TestPalindrome::test_empty PASSED                [ 87%]
+tests/test_unittest.py::TestPalindrome::test_mixed_case PASSED           [ 90%]
+tests/test_unittest.py::TestPalindrome::test_not_palindrome PASSED       [ 93%]
+tests/test_unittest.py::TestPalindrome::test_phrase_with_punctuation PASSED [ 96%]
+tests/test_unittest.py::TestPalindrome::test_simple PASSED               [100%]
+
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.13.5-final-0 ________________
+
+Name            Stmts   Miss  Cover   Missing
+---------------------------------------------
+text_utils.py      30      0   100%
+---------------------------------------------
+TOTAL              30      0   100%
+Coverage HTML written to dir htmlcov
+============================== 32 passed in 0.15s ==============================
