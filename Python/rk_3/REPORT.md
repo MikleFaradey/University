@@ -138,7 +138,7 @@ TOTAL        301     14    95%
 
 ## 7. Проверенные Docker-эксперименты от 7 декабря 2026 года
 
-**Источник доказательств:** [GitHub Actions, успешный запуск № 47824642203](https://github.com/MikleFaradey/University/actions/runs/47824642203) на коммите `30000ca4da1b7861ce31484df2fb0d1a66d3a3d5` с ОС Linux / Python 3.11. Испытания проведены по HTTP на **трёх изолированных Docker Compose-стендах**, созданных из исходного [Homework_6](../../Homework_6). Исходная папка ДЗ-6 не изменялась. Подтверждающие результаты из workflow-артефакта скопированы в репозиторий и доступны по [каталогу live_ci](docs/experiments/live_ci/).
+**Источник доказательств:** [GitHub Actions, успешный запуск № 47824642203](https://github.com/MikleFaradey/University/actions/runs/47824642203) на коммите `30000ca4da1b7861ce31484df2fb0d1a66d3a3d5` с ОС Linux / Python 3.11. Испытания проведены по HTTP на **трёх изолированных Docker Compose-стендах**, созданных из исходного [Homework_6](../Homework_6). Исходная папка ДЗ-6 не изменялась. Подтверждающие результаты из workflow-артефакта скопированы в репозиторий и доступны по [каталогу live_ci](docs/experiments/live_ci/).
 
 | Конфигурация | PASS | FAIL | ERROR | SKIP | HTTP-запросов |
 |---|---:|---:|---:|---:|---:|
