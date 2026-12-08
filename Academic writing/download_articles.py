@@ -3,15 +3,15 @@ from pathlib import Path
 from urllib.request import Request, urlopen
 
 SOURCES = {
-    "01_Nguyen_Armitage_2008.pdf": [
-        "https://researchbank.swinburne.edu.au/file/4dd80a73-aaee-4a78-929d-b42124b30192/1/PDF%20%28Published%20version%29.pdf",
-        "http://caia.swin.edu.au/cv/garmitage/things/Nguyen_Armitage_SurveysAndTutorials2008.pdf",
+    "01_Maitin_et_al_2025.pdf": [
+        "https://link.springer.com/content/pdf/10.1186/s40537-025-01183-w.pdf",
     ],
-    "02_Sharafaldin_et_al_2018.pdf": [
-        "https://www.scitepress.org/papers/2018/66398/66398.pdf",
+    "02_Martinez_et_al_2026.pdf": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC13068586/pdf/",
+        "https://www.sciencedirect.com/science/article/pii/S2352340926002702/pdfft?isDTMRedir=true&download=true",
     ],
-    "03_Obayomi_et_al_2021.pdf": [
-        "https://joss.theoj.org/papers/10.21105/joss.03032.pdf",
+    "03_Vergara_Alvarez_et_al_2026.pdf": [
+        "https://joss.theoj.org/papers/10.21105/joss.11275.pdf",
     ],
 }
 def main():
