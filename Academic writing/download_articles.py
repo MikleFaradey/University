@@ -10,13 +10,13 @@ SOURCES = {
     "02_Sharafaldin_et_al_2018.pdf": [
         "https://www.scitepress.org/papers/2018/66398/66398.pdf",
     ],
-    "03_Draper_Gil_et_al_2016.pdf": [
-        "https://www.scitepress.org/papers/2016/57407/57407.pdf",
-        "https://pdfs.semanticscholar.org/2886/2175a0426761c4f41fdbbec5b244026c4010.pdf",
+    "03_Obayomi_et_al_2021.pdf": [
+        "https://joss.theoj.org/papers/10.21105/joss.03032.pdf",
     ],
 }
 def main():
-    directory = Path(__file__).resolve().parent
+    directory = Path(__file__).resolve().parent / "articles"
+    directory.mkdir(exist_ok=True)
     failed = []
     for filename, urls in SOURCES.items():
         path = directory / filename
